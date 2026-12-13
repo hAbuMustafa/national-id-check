@@ -25,7 +25,7 @@ export function verifyEgyptianNationalId(num: string) {
 
   const modulus = (11 - (sum % 11)) % 11;
 
-  const calculatedChecksum = modulus === 0 ? 1 : modulus;
+  const calculatedChecksum = modulus === 0 || modulus > 9 ? 1 : modulus;
 
   return {
     providedChecksum,
